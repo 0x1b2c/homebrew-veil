@@ -47,4 +47,12 @@ cask "veil" do
   zap trash: [
     "~/Library/Preferences/org.1b2c.Veil.plist",
   ]
+
+  caveats <<~EOS
+    Veil links gvim and gvimdiff into #{HOMEBREW_PREFIX}/bin. A name already
+    owned by another program (typically MacVim) is left untouched; to point it
+    at Veil instead:
+      ln -sf #{appdir}/Veil.app/Contents/bin/gvim #{HOMEBREW_PREFIX}/bin/gvim
+      ln -sf #{appdir}/Veil.app/Contents/bin/gvimdiff #{HOMEBREW_PREFIX}/bin/gvimdiff
+  EOS
 end
