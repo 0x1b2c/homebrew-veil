@@ -15,31 +15,32 @@ cask "veil-default-editor" do
 
   binary "#{appdir}/Veil.app/Contents/bin/veil"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/Veil.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Veil.app"]
 
-    {"gvim" => "gvim", "gvimdiff" => "gvimdiff"}.each do |name, target|
-      bin_path = "#{HOMEBREW_PREFIX}/bin/#{target}"
-      veil_source = "#{appdir}/Veil.app/Contents/bin/#{name}"
-
-      if File.symlink?(bin_path) && File.readlink(bin_path) == veil_source
-        next # already points to Veil, nothing to do
-      elsif File.exist?(bin_path) || File.symlink?(bin_path)
-        opoo "#{bin_path} already exists (possibly from MacVim). Skipping. To use Veil's version: ln -sf #{veil_source} #{bin_path}"
-        next
-      end
-
-      File.symlink(veil_source, bin_path)
-      ohai "Linking Binary '#{name}' to '#{bin_path}'"
+    # `binary` aborts the install when a name is already taken, and MacVim
+    # commonly owns gvim and gvimdiff, so link them defensively instead: a
+    # name held by anything other than our own link is left untouched. The
+    # removal comes first so that reinstalling refreshes our link rather
+    # than reading as a foreign binary.
+    remove "bin/gvim",
+           base:                    :homebrew_prefix,
+           symlink_target_contains: "/Veil.app/Contents/bin/gvim"
+    unless_path_exists "bin/gvim", base: :homebrew_prefix do
+      symlink "Veil.app/Contents/bin/gvim", "bin/gvim",
+              source_base:         :appdir,
+              target_base:         :homebrew_prefix,
+              remove_on_uninstall: true
     end
-  end
 
-  uninstall_postflight do
-    ["gvim", "gvimdiff"].each do |name|
-      bin_path = "#{HOMEBREW_PREFIX}/bin/#{name}"
-      veil_source = "#{appdir}/Veil.app/Contents/bin/#{name}"
-
-      File.delete(bin_path) if File.symlink?(bin_path) && File.readlink(bin_path) == veil_source
+    remove "bin/gvimdiff",
+           base:                    :homebrew_prefix,
+           symlink_target_contains: "/Veil.app/Contents/bin/gvimdiff"
+    unless_path_exists "bin/gvimdiff", base: :homebrew_prefix do
+      symlink "Veil.app/Contents/bin/gvimdiff", "bin/gvimdiff",
+              source_base:         :appdir,
+              target_base:         :homebrew_prefix,
+              remove_on_uninstall: true
     end
   end
 
