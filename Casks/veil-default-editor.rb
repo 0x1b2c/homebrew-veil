@@ -1,6 +1,6 @@
 cask "veil-default-editor" do
-  version "0.8.2"
-  sha256 "a8f5c4d2b352363d8b145419c3266633b08ddfa5790253ad433c7a65309bc0e1"
+  version "0.9.0"
+  sha256 "9635b465097fb3e6f2ee20e3182218cb0bf6a821cec8f7bafb8fbbe0668c17af"
 
   url "https://github.com/0x1b2c/Veil/releases/download/v#{version}/Veil-default-editor.zip"
   name "Veil"

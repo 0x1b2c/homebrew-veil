@@ -1,6 +1,6 @@
 cask "veil" do
-  version "0.8.2"
-  sha256 "4b0db1fccd8a3f73bb5b794225d3dba5bf15288f7c8c72cb8d7f2ab1ddde6be6"
+  version "0.9.0"
+  sha256 "ec939aff02ce724825c7f892b46051ae20eeaea6ebc8c49411db40887e8376ae"
 
   url "https://github.com/0x1b2c/Veil/releases/download/v#{version}/Veil.zip"
   name "Veil"
